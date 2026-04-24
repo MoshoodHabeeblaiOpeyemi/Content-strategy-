@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<link rel="icon" href="becomin_1.jpg">
+<title>Becomin' Him — Content Command</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090909;
+  --s1: #111;
+  --s2: #181818;
+  --s3: #202020;
+  --border: #252525;
+  --border2: #303030;
+  --red: #ff3b3b;
+  --orange: #ff6b35;
+  --amber: #ffb830;
+  --green: #2dce6e;
+  --blue: #4dabff;
+  --purple: #a78bfa;
+  --pink: #f472b6;
+  --text: #f0f0f0;
+  --text2: #777;
+  --text3: #3a3a3a;
+  --font-d: 'Bebas Neue', sans-serif;
+  --font-b: 'Plus Jakarta Sans', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+  --r: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);min-height:100vh;overflow-x:hidden;}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+
+.page{max-width:720px;margin:0 auto;padding:20px 14px 80px;}
+
+/* ── NAV ── */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0 24px;border-bottom:1px solid var(--border);margin-bottom:28px;}
+.nav-logo{display:flex;flex-direction:column;gap:2px;}
+.nav-channel{font-family:var(--font-m);font-size:8px;letter-spacing:0.2em;color:var(--orange);text-transform:uppercase;}
+.nav-title{font-family:var(--font-d);font-size:34px;letter-spacing:0.06em;line-height:1;}
+.nav-title span{color:var(--orange);}
+.nav-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.nav-date{font-family:var(--font-m);font-size:9px;color:var(--text2);letter-spacing:0.1em;}
+.nav-goal-badge{background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.25);border-radius:4px;padding:4px 10px;font-family:var(--font-m);font-size:9px;color:var(--orange);letter-spacing:0.08em;cursor:pointer;transition:all 0.2s;}
+.nav-goal-badge:hover{background:rgba(255,107,53,0.2);}
+
+/* ── SECTION ── */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec-label{font-family:var(--font-m);font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);white-space:nowrap;}
+.sec-line{flex:1;height:1px;background:var(--border);}
+.sec-action{font-family:var(--font-m);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);background:none;border:1px solid var(--border);border-radius:4px;padding:4px 10px;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.sec-action:hover{border-color:var(--orange);color:var(--orange);}
+
+/* ── WEEKLY GOAL CARD ── */
+#goal-section{margin-bottom:24px;}
+.goal-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.goal-left{flex:1;min-width:160px;}
+.goal-title{font-family:var(--font-d);font-size:22px;letter-spacing:0.06em;margin-bottom:2px;}
+.goal-sub{font-size:11px;color:var(--text2);}
+.goal-progress{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.goal-ring-wrap{position:relative;width:60px;height:60px;flex-shrink:0;}
+.goal-ring-wrap svg{transform:rotate(-90deg);}
+.goal-ring-bg{fill:none;stroke:var(--border2);stroke-width:4;}
+.goal-ring-fill{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+.goal-ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:13px;font-weight:600;color:var(--orange);}
+.goal-nums{display:flex;flex-direction:column;gap:4px;}
+.goal-num-row{display:flex;align-items:center;gap:6px;}
+.goal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.goal-num-label{font-size:10px;color:var(--text2);}
+.goal-num-val{font-family:var(--font-m);font-size:11px;font-weight:600;}
+
+/* ── PIPELINE ── */
+#pipeline-section{margin-bottom:24px;}
+.pipeline-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;}
+.pipeline-scroll::-webkit-scrollbar{height:3px;}
+
+.stage-col{flex-shrink:0;width:200px;}
+.stage-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px;}
+.stage-name{font-family:var(--font-m);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;}
+.stage-count{font-family:var(--font-m);font-size:9px;color:var(--text2);background:var(--s3);border-radius:99px;padding:1px 7px;}
+
+.stage-cards{display:flex;flex-direction:column;gap:7px;min-height:80px;}
+
+/* VIDEO CARD */
+.v-card{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.v-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0;}
+.v-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.v-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:8px;}
+.v-card-title{font-size:12px;font-weight:600;line-height:1.35;flex:1;}
+.v-card-type{font-family:var(--font-m);font-size:7px;letter-spacing:0.1em;padding:2px 6px;border-radius:99px;flex-shrink:0;text-transform:uppercase;font-weight:600;}
+.type-short{background:rgba(255,107,53,0.15);color:var(--orange);}
+.type-long{background:rgba(77,171,255,0.12);color:var(--blue);}
+.v-card-pillar{font-family:var(--font-m);font-size:8px;color:var(--text2);margin-bottom:6px;letter-spacing:0.05em;}
+.v-card-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;}
+.v-card-date{font-family:var(--font-m);font-size:8px;color:var(--text3);}
+.v-card-actions{display:flex;gap:4px;}
+.v-btn{background:none;border:1px solid var(--border);border-radius:4px;padding:3px 7px;font-family:var(--font-m);font-size:7px;letter-spacing:0.05em;cursor:pointer;color:var(--text2);transition:all 0.2s;text-transform:uppercase;}
+.v-btn:hover{border-color:var(--orange);color:var(--orange);}
+.v-btn.danger:hover{border-color:var(--red);color:var(--red);}
+.v-btn.advance{background:rgba(45,206,110,0.08);border-color:rgba(45,206,110,0.2);color:var(--green);}
+.v-btn.advance:hover{background:rgba(45,206,110,0.15);}
+
+.add-card-btn{width:100%;background:none;border:1px dashed var(--border);border-radius:7px;padding:10px;font-family:var(--font-m);font-size:9px;letter-spacing:0.1em;color:var(--text3);cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
+.add-card-btn:hover{border-color:var(--orange);color:var(--orange);}
+
+/* STAGE COLORS */
+.stage-idea .stage-name{color:var(--text2);}
+.stage-idea .v-card::before{background:var(--text2);}
+.stage-script .stage-name{color:var(--amber);}
+.stage-script .v-card::before{background:var(--amber);}
+.stage-record .stage-name{color:var(--orange);}
+.stage-record .v-card::before{background:var(--orange);}
+.stage-edit .stage-name{color:var(--purple);}
+.stage-edit .v-card::before{background:var(--purple);}
+.stage-sched .stage-name{color:var(--blue);}
+.stage-sched .v-card::before{background:var(--blue);}
+.stage-pub .stage-name{color:var(--green);}
+.stage-pub .v-card::before{background:var(--green);}
+
+/* ── IDEA BANK ── */
+#idea-section{margin-bottom:24px;}
+.idea-bank{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.idea-quick{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border);}
+.idea-quick-input{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-family:var(--font-b);font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.idea-quick-input:focus{border-color:rgba(255,107,53,0.35);}
+.idea-quick-input::placeholder{color:var(--text3);font-size:12px;}
+.idea-quick-btn{background:var(--orange);border:none;border-radius:7px;padding:10px 16px;font-family:var(--font-d);font-size:18px;letter-spacing:0.08em;color:#000;cursor:pointer;transition:all 0.15s;flex-shrink:0;}
+.idea-quick-btn:active{transform:scale(0.96);}
+.idea-list{max-height:320px;overflow-y:auto;}
+.idea-item{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);transition:background 0.15s;}
+.idea-item:last-child{border-bottom:none;}
+.idea-item:hover{background:var(--s2);}
+.idea-bullet{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;opacity:0.5;}
+.idea-text{flex:1;font-size:13px;line-height:1.4;}
+.idea-meta{font-family:var(--font-m);font-size:8px;color:var(--text3);flex-shrink:0;}
+.idea-to-pipe{background:none;border:1px solid var(--border);border-radius:4px;padding:3px 8px;font-family:var(--font-m);font-size:7px;color:var(--text2);cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em;flex-shrink:0;}
+.idea-to-pipe:hover{border-color:var(--green);color:var(--green);}
+.idea-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;transition:color 0.2s;padding:2px 4px;flex-shrink:0;}
+.idea-del:hover{color:var(--red);}
+.idea-empty{padding:24px;text-align:center;font-size:12px;color:var(--text3);font-style:italic;}
+
+/* ── PILLAR BALANCE ── */
+#pillar-section{margin-bottom:24px;}
+.pillar-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.pillar-grid{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.pillar-row{display:flex;align-items:center;gap:10px;}
+.pillar-name{font-size:11px;font-weight:500;min-width:170px;flex-shrink:0;}
+.pillar-bar-wrap{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;}
+.pillar-bar{height:100%;border-radius:99px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+.pillar-num{font-family:var(--font-m);font-size:10px;color:var(--text2);min-width:28px;text-align:right;flex-shrink:0;}
+.pillar-warning{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;background:rgba(255,59,59,0.06);border:1px solid rgba(255,59,59,0.15);border-radius:6px;font-size:11px;color:rgba(255,100,100,0.8);}
+
+/* ── PUBLISHING CALENDAR ── */
+#calendar-section{margin-bottom:24px;}
+.cal-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.cal-week{display:flex;gap:6px;margin-top:12px;overflow-x:auto;padding-bottom:4px;}
+.cal-day{flex:1;min-width:72px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 8px;text-align:center;}
+.cal-day.has-post{border-color:rgba(77,171,255,0.3);background:rgba(77,171,255,0.05);}
+.cal-day.today-col{border-color:rgba(255,107,53,0.4);}
+.cal-day-name{font-family:var(--font-m);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:4px;}
+.cal-day-num{font-family:var(--font-m);font-size:14px;font-weight:600;margin-bottom:6px;}
+.cal-day.today-col .cal-day-num{color:var(--orange);}
+.cal-post{font-size:9px;background:rgba(77,171,255,0.12);border-radius:4px;padding:3px 5px;color:var(--blue);line-height:1.3;margin-bottom:3px;text-align:left;cursor:pointer;transition:background 0.15s;}
+.cal-post:hover{background:rgba(77,171,255,0.2);}
+.cal-post.short-post{background:rgba(255,107,53,0.1);color:var(--orange);}
+.cal-add-slot{font-family:var(--font-m);font-size:9px;color:var(--text3);cursor:pointer;transition:color 0.15s;padding:2px 0;}
+.cal-add-slot:hover{color:var(--orange);}
+
+/* ── RECYCLE / WINS ── */
+#recycle-section{margin-bottom:24px;}
+.recycle-list{display:flex;flex-direction:column;gap:7px;}
+.recycle-item{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.recycle-fire{font-size:18px;flex-shrink:0;}
+.recycle-body{flex:1;}
+.recycle-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.recycle-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.recycle-tag{font-family:var(--font-m);font-size:8px;letter-spacing:0.08em;padding:2px 7px;border-radius:99px;}
+.recycle-note{font-size:11px;color:var(--text2);font-style:italic;}
+.recycle-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;transition:color 0.2s;padding:2px;}
+.recycle-del:hover{color:var(--red);}
+.recycle-empty{padding:20px;text-align:center;font-size:12px;color:var(--text3);font-style:italic;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);}
+
+/* ── SCRIPT WORKSPACE ── */
+#script-section{margin-bottom:24px;}
+.script-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.script-selector{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.script-tab{background:none;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-family:var(--font-m);font-size:9px;letter-spacing:0.08em;color:var(--text2);cursor:pointer;transition:all 0.2s;white-space:nowrap;text-transform:uppercase;}
+.script-tab.active{background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3);color:var(--orange);}
+.script-none{padding:32px;text-align:center;font-size:12px;color:var(--text3);font-style:italic;}
+.script-body{padding:16px;}
+.script-video-title{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text);}
+.script-textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:14px;font-family:var(--font-b);font-size:13px;color:var(--text);outline:none;resize:vertical;min-height:200px;line-height:1.7;transition:border-color 0.2s;}
+.script-textarea:focus{border-color:rgba(255,107,53,0.3);}
+.script-textarea::placeholder{color:var(--text3);font-style:italic;}
+.script-meta-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px;}
+.script-wordcount{font-family:var(--font-m);font-size:9px;color:var(--text3);}
+.script-save-btn{background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.25);border-radius:6px;padding:7px 16px;font-family:var(--font-m);font-size:9px;letter-spacing:0.1em;color:var(--orange);cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
+.script-save-btn:hover{background:rgba(255,107,53,0.2);}
+.script-saved-msg{font-family:var(--font-m);font-size:9px;color:var(--green);display:none;letter-spacing:0.1em;}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:500;display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.overlay.vis{opacity:1;pointer-events:all;}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:16px 16px 0 0;padding:24px 20px 36px;width:100%;max-width:500px;transform:translateY(40px);transition:transform 0.3s cubic-bezier(0.34,1.2,0.64,1);}
+.overlay.vis .modal{transform:translateY(0);}
+.modal-handle{width:36px;height:3px;background:var(--border2);border-radius:99px;margin:0 auto 20px;}
+.modal-title{font-family:var(--font-d);font-size:30px;letter-spacing:0.05em;margin-bottom:4px;}
+.modal-sub{font-size:11px;color:var(--text2);margin-bottom:18px;font-style:italic;}
+.form-row{margin-bottom:14px;}
+.form-label{font-family:var(--font-m);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:7px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:7px;padding:11px 13px;font-family:var(--font-b);font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(255,107,53,0.35);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3);font-style:italic;}
+.form-select option{background:var(--s2);}
+.form-textarea{resize:none;min-height:80px;line-height:1.6;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.modal-btns{display:flex;gap:8px;margin-top:18px;}
+.m-btn{flex:1;padding:13px;border-radius:8px;font-family:var(--font-d);font-size:20px;letter-spacing:0.08em;cursor:pointer;border:none;transition:all 0.15s;}
+.m-btn.primary{background:var(--orange);color:#000;}
+.m-btn.secondary{background:var(--s3);color:var(--text2);}
+.m-btn:active{transform:scale(0.97);}
+
+/* GOAL MODAL */
+#goal-modal-inner .form-row{margin-bottom:12px;}
+
+/* FOOTER */
+.footer{text-align:center;font-family:var(--font-m);font-size:8px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;padding-top:8px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp 0.4s ease forwards;}
+</style>
+</head>
+<body>
+<div class="page fade-up">
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-logo">
+      <div class="nav-channel">@becominhim09</div>
+      <div class="nav-title">CONTENT<br><span>COMMAND</span></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-date" id="nav-date">—</div>
+      <div class="nav-goal-badge" onclick="openGoalModal()">⚡ Set Weekly Goal</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY GOAL -->
+  <div id="goal-section">
+    <div class="sec-head">
+      <div class="sec-label">// Weekly Target</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-left">
+        <div class="goal-title">THIS WEEK'S GOAL</div>
+        <div class="goal-sub" id="goal-desc">Set your target for this week</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;" id="goal-pill-row"></div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-ring-wrap">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle class="goal-ring-bg" cx="30" cy="30" r="24"/>
+            <circle class="goal-ring-fill" cx="30" cy="30" r="24" id="goal-ring"
+              stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+          </svg>
+          <div class="goal-ring-text" id="goal-ring-pct">0%</div>
+        </div>
+        <div class="goal-nums">
+          <div class="goal-num-row">
+            <div class="goal-dot" style="background:var(--green)"></div>
+            <div class="goal-num-label">Published</div>
+            <div class="goal-num-val" id="goal-pub-count" style="color:var(--green)">0</div>
+          </div>
+          <div class="goal-num-row">
+            <div class="goal-dot" style="background:var(--blue)"></div>
+            <div class="goal-num-label">Scheduled</div>
+            <div class="goal-num-val" id="goal-sched-count" style="color:var(--blue)">0</div>
+          </div>
+          <div class="goal-num-row">
+            <div class="goal-dot" style="background:var(--orange)"></div>
+            <div class="goal-num-label">Target</div>
+            <div class="goal-num-val" id="goal-target-val" style="color:var(--orange)">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div id="pipeline-section">
+    <div class="sec-head">
+      <div class="sec-label">// Content Pipeline</div>
+      <div class="sec-line"></div>
+      <button class="sec-action" onclick="openAddVideo()">+ Add Video</button>
+    </div>
+    <div class="pipeline-scroll" id="pipeline-board"></div>
+  </div>
+
+  <!-- IDEA BANK -->
+  <div id="idea-section">
+    <div class="sec-head">
+      <div class="sec-label">// Idea Bank</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="idea-bank">
+      <div class="idea-quick">
+        <input class="idea-quick-input" id="idea-input" placeholder="Drop a raw idea fast... (hit Enter)" onkeydown="if(event.key==='Enter')addIdea()">
+        <button class="idea-quick-btn" onclick="addIdea()">DROP</button>
+      </div>
+      <div class="idea-list" id="idea-list"></div>
+    </div>
+  </div>
+
+  <!-- PILLAR BALANCE -->
+  <div id="pillar-section">
+    <div class="sec-head">
+      <div class="sec-label">// Content Pillar Balance</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="pillar-card">
+      <div style="font-size:11px;color:var(--text2);">Based on all pipeline + published videos. Are you neglecting a pillar?</div>
+      <div class="pillar-grid" id="pillar-grid"></div>
+      <div class="pillar-warning" id="pillar-warning" style="display:none">
+        <span>⚠️</span><span id="pillar-warning-text"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLISHING CALENDAR -->
+  <div id="calendar-section">
+    <div class="sec-head">
+      <div class="sec-label">// Publishing Calendar</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cal-card">
+      <div style="font-size:11px;color:var(--text2);">This week's scheduled & published drops.</div>
+      <div class="cal-week" id="cal-week"></div>
+    </div>
+  </div>
+
+  <!-- RECYCLE WINS -->
+  <div id="recycle-section">
+    <div class="sec-head">
+      <div class="sec-label">// 🔥 Recycle — What Performed</div>
+      <div class="sec-line"></div>
+      <button class="sec-action" onclick="openRecycleModal()">+ Tag a Win</button>
+    </div>
+    <div id="recycle-container"></div>
+  </div>
+
+  <!-- SCRIPT WORKSPACE -->
+  <div id="script-section">
+    <div class="sec-head">
+      <div class="sec-label">// Script Workspace</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="script-card">
+      <div class="script-selector" id="script-tabs"></div>
+      <div id="script-body"></div>
+    </div>
+  </div>
+
+  <div class="footer">Becomin' Him · Content Command · @becominhim09</div>
+</div>
+
+<!-- ADD VIDEO MODAL -->
+<div class="overlay" id="add-video-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="add-modal-title">New Video</div>
+    <div class="modal-sub">Add to the pipeline and start tracking it.</div>
+    <div class="form-row">
+      <label class="form-label">Video Title</label>
+      <input class="form-input" id="v-title" placeholder="e.g. Why Your Brain Hates Discipline...">
+    </div>
+    <div class="form-row-2">
+      <div class="form-row" style="margin-bottom:0">
+        <label class="form-label">Type</label>
+        <select class="form-select" id="v-type">
+          <option value="short">Short</option>
+          <option value="long">Long Form</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label class="form-label">Stage</label>
+        <select class="form-select" id="v-stage">
+          <option value="0">Idea</option>
+          <option value="1">Scripting</option>
+          <option value="2">Recording</option>
+          <option value="3">Editing</option>
+          <option value="4">Scheduled</option>
+          <option value="5">Published</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:14px;">
+      <label class="form-label">Content Pillar</label>
+      <select class="form-select" id="v-pillar">
+        <option value="Dark Psychology">Dark Psychology & Social Awareness</option>
+        <option value="Transformation">Story-Driven Male Transformation</option>
+        <option value="Mental Health">Warrior-Coded Men's Mental Health</option>
+        <option value="Biology">Biological Resistance Against Modern Life</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Quick Note (optional)</label>
+      <textarea class="form-textarea" id="v-note" placeholder="Hook idea, angle, reference..."></textarea>
+    </div>
+    <div class="form-row" id="v-date-row" style="display:none;">
+      <label class="form-label">Publish / Schedule Date</label>
+      <input class="form-input" id="v-date" type="date">
+    </div>
+    <div class="modal-btns">
+      <button class="m-btn secondary" onclick="closeModal('add-video-overlay')">Cancel</button>
+      <button class="m-btn primary" onclick="saveVideo()">Add →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="overlay" id="goal-overlay">
+  <div class="modal" id="goal-modal-inner">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Weekly Goal</div>
+    <div class="modal-sub">What do you want to publish or complete this week?</div>
+    <div class="form-row">
+      <label class="form-label">Shorts Target</label>
+      <input class="form-input" id="goal-shorts" type="number" min="0" max="20" placeholder="e.g. 3" style="max-width:120px;">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Long Form Target</label>
+      <input class="form-input" id="goal-long" type="number" min="0" max="10" placeholder="e.g. 1" style="max-width:120px;">
+    </div>
+    <div class="modal-btns">
+      <button class="m-btn secondary" onclick="closeModal('goal-overlay')">Cancel</button>
+      <button class="m-btn primary" onclick="saveGoal()">Set Goal →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECYCLE MODAL -->
+<div class="overlay" id="recycle-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Tag a Win 🔥</div>
+    <div class="modal-sub">Which video performed well? Tag it so you can revisit and expand the concept.</div>
+    <div class="form-row">
+      <label class="form-label">Video Title</label>
+      <input class="form-input" id="r-title" placeholder="e.g. Why Your Brain Hates Discipline">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Content Pillar</label>
+      <select class="form-select" id="r-pillar">
+        <option value="Dark Psychology">Dark Psychology & Social Awareness</option>
+        <option value="Transformation">Story-Driven Male Transformation</option>
+        <option value="Mental Health">Warrior-Coded Men's Mental Health</option>
+        <option value="Biology">Biological Resistance Against Modern Life</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Why it worked / What to expand</label>
+      <textarea class="form-textarea" id="r-note" placeholder="e.g. The 'dopamine vs discipline' angle hit hard. Could expand into a full video on neuroplasticity..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="m-btn secondary" onclick="closeModal('recycle-overlay')">Cancel</button>
+      <button class="m-btn primary" onclick="saveRecycle()">Tag It →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<div class="overlay" id="schedule-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Schedule Post</div>
+    <div class="modal-sub" id="sched-modal-sub">Pick a day this week to drop this.</div>
+    <div class="form-row">
+      <label class="form-label">Publish Date</label>
+      <input class="form-input" id="sched-date" type="date">
+    </div>
+    <div class="modal-btns">
+      <button class="m-btn secondary" onclick="closeModal('schedule-overlay')">Cancel</button>
+      <button class="m-btn primary" onclick="saveSchedule()">Schedule →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// DATA
+// =====================================================
+const SK = 'bh_content_v2';
+function load(){try{return JSON.parse(localStorage.getItem(SK))||def();}catch{return def();}}
+function def(){return{videos:[],ideas:[],recycles:[],goal:{shorts:0,long:0},scripts:{}};}
+function save(){localStorage.setItem(SK,JSON.stringify(APP));}
+let APP=load();
+
+const STAGES=['Idea','Scripting','Recording','Editing','Scheduled','Published'];
+const STAGE_KEYS=['idea','script','record','edit','sched','pub'];
+const PILLAR_COLORS={'Dark Psychology':'#a78bfa','Transformation':'#ff6b35','Mental Health':'#4dabff','Biology':'#2dce6e'};
+const PILLAR_SHORT={'Dark Psychology':'Dark Psych','Transformation':'Transform','Mental Health':'Mental Health','Biology':'Biology'};
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+// =====================================================
+// NAV DATE
+// =====================================================
+function renderNav(){
+  const now=new Date();
+  document.getElementById('nav-date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'}).toUpperCase();
+}
+
+// =====================================================
+// GOAL
+// =====================================================
+function renderGoal(){
+  const g=APP.goal;
+  const totalTarget=(g.shorts||0)+(g.long||0);
+  const pubCount=APP.videos.filter(v=>v.stage===5).length;
+  const schedCount=APP.videos.filter(v=>v.stage===4).length;
+  const achieved=pubCount;
+  const pct=totalTarget?Math.min(100,Math.round(achieved/totalTarget*100)):0;
+
+  document.getElementById('goal-pub-count').textContent=pubCount;
+  document.getElementById('goal-sched-count').textContent=schedCount;
+  document.getElementById('goal-target-val').textContent=totalTarget||'—';
+
+  const ring=document.getElementById('goal-ring');
+  const circ=150.8;
+  ring.style.strokeDashoffset=circ-(circ*(pct/100));
+  document.getElementById('goal-ring-pct').textContent=pct+'%';
+
+  const desc=document.getElementById('goal-desc');
+  const pills=document.getElementById('goal-pill-row');
+  if(totalTarget){
+    desc.textContent=`Target: ${g.shorts||0} Short${g.shorts!==1?'s':''} + ${g.long||0} Long Form this week`;
+    pills.innerHTML=`
+      ${g.shorts?`<span style="background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.2);border-radius:4px;padding:3px 9px;font-family:var(--font-m);font-size:9px;color:var(--orange);">${g.shorts} Short${g.shorts!==1?'s':''}</span>`:''}
+      ${g.long?`<span style="background:rgba(77,171,255,0.1);border:1px solid rgba(77,171,255,0.2);border-radius:4px;padding:3px 9px;font-family:var(--font-m);font-size:9px;color:var(--blue);">${g.long} Long Form</span>`:''}
+    `;
+  } else {
+    desc.textContent='Tap "Set Weekly Goal" to define your target';
+    pills.innerHTML='';
+  }
+}
+function openGoalModal(){
+  document.getElementById('goal-shorts').value=APP.goal.shorts||'';
+  document.getElementById('goal-long').value=APP.goal.long||'';
+  openOverlay('goal-overlay');
+}
+function saveGoal(){
+  APP.goal={shorts:parseInt(document.getElementById('goal-shorts').value)||0,long:parseInt(document.getElementById('goal-long').value)||0};
+  save();closeModal('goal-overlay');renderAll();
+}
+
+// =====================================================
+// PIPELINE
+// =====================================================
+let editingVideoId=null;
+function renderPipeline(){
+  const board=document.getElementById('pipeline-board');
+  board.innerHTML='';
+  STAGES.forEach((stage,si)=>{
+    const videos=APP.videos.filter(v=>v.stage===si);
+    const col=document.createElement('div');
+    col.className=`stage-col stage-${STAGE_KEYS[si]}`;
+    const cardsHTML=videos.map(v=>videoCardHTML(v,si)).join('');
+    col.innerHTML=`
+      <div class="stage-header">
+        <div class="stage-name">${stage}</div>
+        <div class="stage-count">${videos.length}</div>
+      </div>
+      <div class="stage-cards" id="stage-${si}">
+        ${cardsHTML}
+        ${si<5?`<button class="add-card-btn" onclick="openAddVideoAtStage(${si})">+ Add</button>`:''}
+      </div>
+    `;
+    board.appendChild(col);
+  });
+}
+function videoCardHTML(v,si){
+  const typeClass=v.type==='short'?'type-short':'type-long';
+  const typeLabel=v.type==='short'?'Short':'Long';
+  const pColor=PILLAR_COLORS[v.pillar]||'#888';
+  const canAdvance=si<5;
+  const dateStr=v.publishDate?`<span class="v-card-date">${new Date(v.publishDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`:'';
+  return `
+    <div class="v-card" style="--tag-color:${pColor}">
+      <div class="v-card-top">
+        <div class="v-card-title">${v.title}</div>
+        <span class="v-card-type ${typeClass}">${typeLabel}</span>
+      </div>
+      <div class="v-card-pillar">● ${PILLAR_SHORT[v.pillar]||v.pillar}</div>
+      ${v.note?`<div style="font-size:10px;color:var(--text2);margin-bottom:6px;font-style:italic;line-height:1.4;">${v.note.substring(0,60)}${v.note.length>60?'...':''}</div>`:''}
+      <div class="v-card-bottom">
+        ${dateStr}
+        <div class="v-card-actions">
+          ${canAdvance?`<button class="v-btn advance" onclick="event.stopPropagation();advanceVideo('${v.id}')">→</button>`:''}
+          <button class="v-btn" onclick="event.stopPropagation();editVideo('${v.id}')">Edit</button>
+          ${si===1||si===2?`<button class="v-btn" onclick="event.stopPropagation();openScriptForVideo('${v.id}')">Script</button>`:''}
+          ${si===4||si===5?`<button class="v-btn" onclick="event.stopPropagation();tagRecycleFromVideo('${v.id}')">🔥</button>`:''}
+          <button class="v-btn danger" onclick="event.stopPropagation();deleteVideo('${v.id}')">✕</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function advanceVideo(id){
+  const v=APP.videos.find(x=>x.id===id);
+  if(!v||v.stage>=5)return;
+  if(v.stage===3){
+    // moving to scheduled — ask for date
+    openScheduleModal(id);return;
+  }
+  v.stage++;
+  save();renderAll();
+}
+let schedulingVideoId=null;
+function openScheduleModal(id){
+  schedulingVideoId=id;
+  const v=APP.videos.find(x=>x.id===id);
+  document.getElementById('sched-modal-sub').textContent=`Scheduling: "${v.title}"`;
+  document.getElementById('sched-date').value=v.publishDate||'';
+  openOverlay('schedule-overlay');
+}
+function saveSchedule(){
+  if(!schedulingVideoId)return;
+  const v=APP.videos.find(x=>x.id===schedulingVideoId);
+  if(v){v.stage=4;v.publishDate=document.getElementById('sched-date').value;}
+  save();closeModal('schedule-overlay');renderAll();
+  schedulingVideoId=null;
+}
+function deleteVideo(id){
+  if(!confirm('Delete this video?'))return;
+  APP.videos=APP.videos.filter(v=>v.id!==id);
+  delete APP.scripts[id];
+  save();renderAll();
+}
+function editVideo(id){
+  editingVideoId=id;
+  const v=APP.videos.find(x=>x.id===id);
+  if(!v)return;
+  document.getElementById('add-modal-title').textContent='Edit Video';
+  document.getElementById('v-title').value=v.title;
+  document.getElementById('v-type').value=v.type;
+  document.getElementById('v-stage').value=v.stage;
+  document.getElementById('v-pillar').value=v.pillar;
+  document.getElementById('v-note').value=v.note||'';
+  const dr=document.getElementById('v-date-row');
+  dr.style.display=(v.stage>=4)?'block':'none';
+  document.getElementById('v-date').value=v.publishDate||'';
+  openOverlay('add-video-overlay');
+}
+function openAddVideo(){
+  editingVideoId=null;
+  document.getElementById('add-modal-title').textContent='New Video';
+  document.getElementById('v-title').value='';
+  document.getElementById('v-type').value='short';
+  document.getElementById('v-stage').value='0';
+  document.getElementById('v-pillar').value='Dark Psychology';
+  document.getElementById('v-note').value='';
+  document.getElementById('v-date-row').style.display='none';
+  document.getElementById('v-date').value='';
+  openOverlay('add-video-overlay');
+}
+function openAddVideoAtStage(si){
+  openAddVideo();
+  document.getElementById('v-stage').value=si;
+}
+document.getElementById('v-stage').addEventListener('change',function(){
+  document.getElementById('v-date-row').style.display=(this.value>=4)?'block':'none';
+});
+function saveVideo(){
+  const title=document.getElementById('v-title').value.trim();
+  if(!title){alert('Add a title!');return;}
+  if(editingVideoId){
+    const v=APP.videos.find(x=>x.id===editingVideoId);
+    if(v){
+      v.title=title;v.type=document.getElementById('v-type').value;
+      v.stage=parseInt(document.getElementById('v-stage').value);
+      v.pillar=document.getElementById('v-pillar').value;
+      v.note=document.getElementById('v-note').value.trim();
+      v.publishDate=document.getElementById('v-date').value||null;
+    }
+  } else {
+    APP.videos.push({
+      id:uid(),title,type:document.getElementById('v-type').value,
+      stage:parseInt(document.getElementById('v-stage').value),
+      pillar:document.getElementById('v-pillar').value,
+      note:document.getElementById('v-note').value.trim(),
+      publishDate:document.getElementById('v-date').value||null,
+      createdAt:Date.now()
+    });
+  }
+  editingVideoId=null;
+  save();closeModal('add-video-overlay');renderAll();
+}
+
+// =====================================================
+// IDEAS
+// =====================================================
+function renderIdeas(){
+  const list=document.getElementById('idea-list');
+  if(!APP.ideas.length){list.innerHTML='<div class="idea-empty">No ideas yet. Drop one above ↑</div>';return;}
+  list.innerHTML=[...APP.ideas].reverse().map(idea=>`
+    <div class="idea-item">
+      <div class="idea-bullet"></div>
+      <div class="idea-text">${idea.text}</div>
+      <div class="idea-meta">${new Date(idea.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div>
+      <button class="idea-to-pipe" onclick="promoteIdea('${idea.id}')" title="Promote to Pipeline">→ Pipeline</button>
+      <button class="idea-del" onclick="deleteIdea('${idea.id}')">×</button>
+    </div>
+  `).join('');
+}
+function addIdea(){
+  const inp=document.getElementById('idea-input');
+  const text=inp.value.trim();
+  if(!text)return;
+  APP.ideas.push({id:uid(),text,ts:Date.now()});
+  inp.value='';save();renderIdeas();
+}
+function deleteIdea(id){APP.ideas=APP.ideas.filter(i=>i.id!==id);save();renderIdeas();}
+function promoteIdea(id){
+  const idea=APP.ideas.find(i=>i.id===id);
+  if(!idea)return;
+  APP.videos.push({id:uid(),title:idea.text,type:'short',stage:0,pillar:'Dark Psychology',note:'',publishDate:null,createdAt:Date.now()});
+  APP.ideas=APP.ideas.filter(i=>i.id!==id);
+  save();renderAll();
+}
+
+// =====================================================
+// PILLAR BALANCE
+// =====================================================
+function renderPillars(){
+  const grid=document.getElementById('pillar-grid');
+  const counts={};
+  const PILLARS=['Dark Psychology','Transformation','Mental Health','Biology'];
+  PILLARS.forEach(p=>counts[p]=0);
+  APP.videos.forEach(v=>{if(counts[v.pillar]!==undefined)counts[v.pillar]++;});
+  const total=APP.videos.length||1;
+  grid.innerHTML=PILLARS.map(p=>{
+    const pct=Math.round(counts[p]/total*100);
+    const color=PILLAR_COLORS[p];
+    return `
+      <div class="pillar-row">
+        <div class="pillar-name" style="color:${color}">${p}</div>
+        <div class="pillar-bar-wrap"><div class="pillar-bar" style="width:${pct}%;background:${color};"></div></div>
+        <div class="pillar-num">${counts[p]}</div>
+      </div>
+    `;
+  }).join('');
+  // warning
+  const warn=document.getElementById('pillar-warning');
+  const warnText=document.getElementById('pillar-warning-text');
+  const neglected=PILLARS.filter(p=>counts[p]===0);
+  if(neglected.length&&APP.videos.length>0){
+    warn.style.display='flex';
+    warnText.textContent=`Neglected pillar${neglected.length>1?'s':''}: ${neglected.join(', ')}. Diversify your content.`;
+  } else {
+    warn.style.display='none';
+  }
+}
+
+// =====================================================
+// CALENDAR
+// =====================================================
+function renderCalendar(){
+  const cal=document.getElementById('cal-week');
+  const today=new Date();
+  const dow=today.getDay();
+  const monday=new Date(today);
+  monday.setDate(today.getDate()-(dow===0?6:dow-1));
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  cal.innerHTML=days.map((d,i)=>{
+    const date=new Date(monday);
+    date.setDate(monday.getDate()+i);
+    const dateStr=date.toISOString().split('T')[0];
+    const isToday=date.toDateString()===today.toDateString();
+    const posts=APP.videos.filter(v=>(v.stage===4||v.stage===5)&&v.publishDate===dateStr);
+    const postsHTML=posts.map(v=>`
+      <div class="cal-post${v.type==='short'?' short-post':''}" onclick="editVideo('${v.id}')" title="${v.title}">
+        ${v.title.substring(0,18)}${v.title.length>18?'…':''}
+      </div>
+    `).join('');
+    return `
+      <div class="cal-day${posts.length?' has-post':''}${isToday?' today-col':''}">
+        <div class="cal-day-name">${d}</div>
+        <div class="cal-day-num">${date.getDate()}</div>
+        ${postsHTML}
+        <div class="cal-add-slot" onclick="openAddVideoForDate('${dateStr}')">+</div>
+      </div>
+    `;
+  }).join('');
+}
+function openAddVideoForDate(dateStr){
+  openAddVideo();
+  document.getElementById('v-stage').value='4';
+  document.getElementById('v-date-row').style.display='block';
+  document.getElementById('v-date').value=dateStr;
+}
+
+// =====================================================
+// RECYCLE
+// =====================================================
+function renderRecycles(){
+  const container=document.getElementById('recycle-container');
+  if(!APP.recycles.length){
+    container.innerHTML='<div class="recycle-empty">No wins tagged yet. When a video performs well, tag it here so you can revisit and expand the concept.</div>';
+    return;
+  }
+  container.innerHTML=`<div class="recycle-list">${APP.recycles.map(r=>`
+    <div class="recycle-item">
+      <div class="recycle-fire">🔥</div>
+      <div class="recycle-body">
+        <div class="recycle-title">${r.title}</div>
+        <div class="recycle-meta">
+          <span class="recycle-tag" style="background:${PILLAR_COLORS[r.pillar]}22;color:${PILLAR_COLORS[r.pillar]};border:1px solid ${PILLAR_COLORS[r.pillar]}44;">${r.pillar}</span>
+          ${r.note?`<span class="recycle-note">${r.note}</span>`:''}
+        </div>
+      </div>
+      <button class="recycle-del" onclick="deleteRecycle('${r.id}')">×</button>
+    </div>
+  `).join('')}</div>`;
+}
+function openRecycleModal(){
+  document.getElementById('r-title').value='';
+  document.getElementById('r-note').value='';
+  openOverlay('recycle-overlay');
+}
+function tagRecycleFromVideo(id){
+  const v=APP.videos.find(x=>x.id===id);
+  if(!v)return;
+  document.getElementById('r-title').value=v.title;
+  document.getElementById('r-pillar').value=v.pillar;
+  document.getElementById('r-note').value='';
+  openOverlay('recycle-overlay');
+}
+function saveRecycle(){
+  const title=document.getElementById('r-title').value.trim();
+  if(!title)return;
+  APP.recycles.unshift({id:uid(),title,pillar:document.getElementById('r-pillar').value,note:document.getElementById('r-note').value.trim(),ts:Date.now()});
+  save();closeModal('recycle-overlay');renderRecycles();
+}
+function deleteRecycle(id){APP.recycles=APP.recycles.filter(r=>r.id!==id);save();renderRecycles();}
+
+// =====================================================
+// SCRIPTS
+// =====================================================
+let activeScriptId=null;
+function renderScripts(){
+  const tabs=document.getElementById('script-tabs');
+  const body=document.getElementById('script-body');
+  const scriptableVideos=APP.videos.filter(v=>v.stage<=3);
+  if(!scriptableVideos.length){
+    tabs.innerHTML='';
+    body.innerHTML='<div class="script-none">No videos in Idea–Editing stages yet. Add a video to the pipeline to start scripting.</div>';
+    return;
+  }
+  if(!activeScriptId||!scriptableVideos.find(v=>v.id===activeScriptId)){
+    activeScriptId=scriptableVideos[0].id;
+  }
+  tabs.innerHTML=scriptableVideos.map(v=>`
+    <button class="script-tab${v.id===activeScriptId?' active':''}" onclick="setActiveScript('${v.id}')">${v.title.substring(0,22)}${v.title.length>22?'…':''}</button>
+  `).join('');
+  const v=scriptableVideos.find(x=>x.id===activeScriptId);
+  if(!v){body.innerHTML='';return;}
+  const scriptVal=APP.scripts[activeScriptId]||'';
+  const wc=scriptVal.trim()?scriptVal.trim().split(/\s+/).length:0;
+  body.innerHTML=`
+    <div class="script-body">
+      <div class="script-video-title">${v.title} <span style="font-family:var(--font-m);font-size:9px;color:var(--text2);font-weight:400;">· ${v.type==='short'?'Short':'Long Form'}</span></div>
+      <textarea class="script-textarea" id="active-script-area" placeholder="Start writing your script here...\n\nHook:\n\nMain points:\n\nCTA:" oninput="updateWordCount()">${scriptVal}</textarea>
+      <div class="script-meta-row">
+        <span class="script-wordcount" id="script-wc">${wc} words · ~${Math.ceil(wc/130)} min read</span>
+        <span class="script-saved-msg" id="script-saved">✓ Saved</span>
+        <button class="script-save-btn" onclick="saveScript()">Save Script</button>
+      </div>
+    </div>
+  `;
+}
+function setActiveScript(id){activeScriptId=id;renderScripts();}
+function openScriptForVideo(id){activeScriptId=id;document.getElementById('script-section').scrollIntoView({behavior:'smooth'});renderScripts();}
+function saveScript(){
+  const val=document.getElementById('active-script-area').value;
+  APP.scripts[activeScriptId]=val;
+  save();
+  const msg=document.getElementById('script-saved');
+  msg.style.display='block';setTimeout(()=>msg.style.display='none',2000);
+}
+function updateWordCount(){
+  const val=document.getElementById('active-script-area').value;
+  const wc=val.trim()?val.trim().split(/\s+/).length:0;
+  document.getElementById('script-wc').textContent=`${wc} words · ~${Math.ceil(wc/130)} min read`;
+}
+
+// =====================================================
+// MODAL HELPERS
+// =====================================================
+function openOverlay(id){document.getElementById(id).classList.add('vis');}
+function closeModal(id){document.getElementById(id).classList.remove('vis');}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('vis');});
+});
+
+// =====================================================
+// RENDER ALL
+// =====================================================
+function renderAll(){
+  renderNav();
+  renderGoal();
+  renderPipeline();
+  renderIdeas();
+  renderPillars();
+  renderCalendar();
+  renderRecycles();
+  renderScripts();
+}
+
+renderAll();
+</script>
+</body>
+</html>
